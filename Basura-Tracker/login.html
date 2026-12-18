@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sign in | Basura Tracker</title>
+	<link rel="stylesheet" href="css/global.css">
+	<link rel="stylesheet" href="css/auth.css">
+	<link rel="stylesheet" href="css/local.css">
+	<link rel="stylesheet" href="css/holiday.css">
+	<link rel="stylesheet" href="css/login-validation.css">
+	<link rel="stylesheet" href="css/flat-file.css">
+</head>
+<body class="auth-page holiday-entry holiday-login">
+	<main class="holiday-entry-layout">
+		<section class="holiday-hero-panel login-hero-panel">
+			<div class="fairy-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+				<a class="holiday-brand-lockup" href="index.html?v=holiday-ui-6"><span class="brand-mark holiday-brand-mark"><span>BT</span><span class="santa-hat" aria-hidden="true"></span></span><span class="brand-wordmark">Basura Tracker</span></a>
+			<div class="holiday-hero-copy"><span class="holiday-edition"><span aria-hidden="true">✦</span> COMMUNITY SERVICES · HOLIDAY EDITION</span><h1>Maligayang<br>Pasko!</h1><p>Sign in to your local collection and community reporting hub.</p></div>
+			<div class="parol-mark" aria-hidden="true"><span>✦</span></div>
+			<p class="hero-footnote">Cleaner streets. Closer communities. All year round.</p>
+		</section>
+		<section class="holiday-entry-side">
+			<form class="holiday-entry-card login-card" id="loginForm" autocomplete="off" novalidate>
+				<div class="login-card-top"><span class="recycle-emblem" aria-hidden="true">↻<span class="mini-hat"></span></span><span class="holiday-pill"><span aria-hidden="true">✦</span> San Isidro</span></div>
+				<p class="eyebrow">WELCOME BACK</p>
+				<h2>Sign in to your portal</h2>
+				<p class="entry-description">Use one of the local demo accounts to continue.</p>
+				<div id="alert" aria-live="polite"></div>
+				<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="off" minlength="5" maxlength="254" aria-describedby="alert" required></div>
+				<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="off" minlength="8" maxlength="64" aria-describedby="alert" required></div>
+				<button class="button button-primary full-width holiday-primary-action" type="submit">Sign in <span aria-hidden="true">→</span></button>
+				<div class="demo-accounts holiday-accounts">
+					<div class="accounts-heading"><strong>Demo accounts</strong><span>LOCAL TEST ACCESS</span></div>
+					<p><span class="credential-role role-official">Official</span><code>admin@gmail.com</code><code>admin123</code></p>
+					<p><span class="credential-role role-collector">Collector</span><code>basura@gmail.com</code><code>basura123</code></p>
+					<p><span class="credential-role role-resident">Resident</span><code>resident@gmail.com</code><code>resident123</code></p>
+				</div>
+				<p class="login-back"><a href="index.html?v=holiday-ui-6"><span aria-hidden="true">←</span> Back to home</a></p>
+			</form>
+			<footer class="entry-footer"><span>Basura Tracker</span><span>Holiday services for San Isidro</span></footer>
+		</section>
+	</main>
+	<script type="module" src="js/controllers/login-controller.js?v=sqlite-1"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resident Services | Basura Tracker</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/local.css">
+  <link rel="stylesheet" href="../../css/resident.css">
+  <link rel="stylesheet" href="../../css/holiday-dashboards.css">
+  <link rel="stylesheet" href="../../css/holiday-overrides.css">
+</head>
+<body class="resident-page" data-role="citizen">
+  <header class="resident-header">
+    <a class="resident-brand" href="/" aria-label="Basura Tracker home"><span class="brand-mark">BT</span><span>Basura Tracker</span></a>
+    <nav class="resident-nav" aria-label="Resident navigation">
+      <a class="active" href="#dashboard">Dashboard</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#pickupHero">Live Track</a>
+      <a href="#reportFormPanel">Report Issue</a>
+    </nav>
+    <div class="resident-account">
+      <span class="barangay-badge"><span class="online-dot"></span><span id="barangayName">San Isidro</span></span>
+      <span class="resident-profile"><span class="profile-avatar" id="profileAvatar" aria-hidden="true">R</span><span><strong id="accountName">Resident</strong><small id="roleName">Resident</small></span></span>
+      <button class="button button-secondary signout-button" id="logout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="resident-main" id="dashboard">
+    <div class="resident-welcome">
+      <div>
+        <p class="eyebrow">RESIDENT SERVICES</p>
+        <h1 id="residentGreeting">Welcome back</h1>
+        <p class="muted">Your barangay collection updates, all in one place.</p>
+      </div>
+      <p class="location-line"><span class="location-pin" aria-hidden="true">•</span><span id="residentLocation">San Isidro · Purok 1</span></p>
+    </div>
+
+    <section class="pickup-hero" id="pickupHero" aria-labelledby="nextPickupTitle">
+      <div class="pickup-copy">
+        <p class="eyebrow">YOUR NEXT PICKUP</p>
+        <h2 id="nextPickupTitle">Loading your next pickup...</h2>
+          <p class="pickup-meta" id="nextPickupMeta">Collection schedule for your area</p>
+          <a class="button button-light" href="#schedule"><span aria-hidden="true">🚚</span> Track collection status</a>
+      </div>
+      <div class="pickup-status-block">
+        <span class="pickup-status-label">Collection status</span>
+        <span class="status-badge status-on-time" id="nextPickupStatus"><span class="status-dot"></span>Scheduled</span>
+      </div>
+    </section>
+
+    <aside class="holiday-notice" role="note"><span class="holiday-notice-icon" aria-hidden="true">✦</span><p><strong>Holiday collection notice</strong><span>Keep collection points clear and follow your posted barangay schedule during the holiday season.</span></p></aside>
+
+    <section class="quick-actions" aria-labelledby="quickActionsTitle">
+      <div class="section-heading"><div><p class="eyebrow">SHORTCUTS</p><h2 id="quickActionsTitle">What do you need?</h2></div></div>
+      <div class="quick-action-grid">
+        <button class="quick-action" id="openReportForm" type="button"><span class="quick-icon issue-icon" aria-hidden="true">!</span><span><strong>Report an issue</strong><small>Missed pickup or waste concern</small></span><span class="action-arrow" aria-hidden="true">→</span></button>
+        <a class="quick-action" href="#schedule"><span class="quick-icon schedule-icon" aria-hidden="true">7</span><span><strong>Weekly schedule</strong><small>See upcoming collection days</small></span><span class="action-arrow" aria-hidden="true">→</span></a>
+        <a class="quick-action" href="#guide"><span class="quick-icon guide-icon" aria-hidden="true">i</span><span><strong>Segregation guide</strong><small>Sort waste the right way</small></span><span class="action-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="report-form-panel resident-panel" id="reportFormPanel" hidden aria-labelledby="reportFormTitle">
+      <div class="panel-heading"><div><p class="eyebrow">RESIDENT SUPPORT</p><h2 id="reportFormTitle">Report a waste issue</h2><p class="muted">Tell your barangay what happened and where.</p></div></div>
+      <form class="resident-report-form" id="residentReportForm">
+        <label class="field"><span>Issue type</span><select name="category" required><option value="Missed Garbage Collection">Missed garbage collection</option><option value="Overflowing Garbage Bin">Overflowing bin</option><option value="Illegal Dumping">Illegal dumping</option><option value="Improper Waste Disposal">Improper waste disposal</option><option value="Other Waste-Related Concerns">Other concern</option></select></label>
+        <label class="field"><span>Description</span><textarea name="description" minlength="10" maxlength="500" placeholder="Describe the issue (10-500 characters)" required></textarea></label>
+        <label class="field"><span>Location</span><input name="location" minlength="3" maxlength="120" placeholder="Street, landmark, or address (3-120 characters)" required></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Submit report</button><button class="button button-outline" id="closeReportForm" type="button">Cancel</button></div>
+      </form>
+    </section>
+
+    <div id="alert" class="resident-alert" aria-live="polite"></div>
+
+    <div class="resident-content-grid">
+      <div class="resident-primary-column">
+        <section class="resident-panel schedule-panel" id="schedule" aria-labelledby="scheduleTitle">
+          <div class="panel-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2 id="scheduleTitle">Collection schedule</h2></div><span class="panel-context">Your barangay</span></div>
+          <div class="schedule-timeline" id="scheduleTimeline"></div>
+          <div id="residentScheduleActions"></div>
+        </section>
+        <section class="resident-panel guide-panel" id="guide" aria-labelledby="guideTitle">
+          <div class="panel-heading"><div><p class="eyebrow">KEEP IT CLEAN</p><h2 id="guideTitle">Waste segregation guide</h2></div></div>
+          <div class="guide-grid">
+            <article class="guide-item"><span class="waste-marker waste-bio"></span><div><h3>Biodegradable</h3><p>Food scraps, leaves, and compostable waste.</p></div></article>
+            <article class="guide-item"><span class="waste-marker waste-recycle"></span><div><h3>Recyclable</h3><p>Clean paper, glass, metal, and accepted plastics.</p></div></article>
+            <article class="guide-item"><span class="waste-marker waste-residual"></span><div><h3>Residual</h3><p>Non-recyclable waste that cannot be composted.</p></div></article>
+            <article class="guide-item"><span class="waste-marker waste-special"></span><div><h3>Special waste</h3><p>Batteries, bulbs, and other items needing care.</p></div></article>
+          </div>
+        </section>
+      </div>
+
+      <aside class="resident-secondary-column" aria-label="Barangay updates">
+        <section class="resident-panel announcements-panel" aria-labelledby="announcementsTitle">
+          <div class="panel-heading"><div><p class="eyebrow">FROM YOUR BARANGAY</p><h2 id="announcementsTitle">Announcements</h2></div></div>
+          <div class="announcement-empty"><span class="announcement-mark" aria-hidden="true">i</span><p>No new announcements right now.</p></div>
+        </section>
+        <section class="reminder-panel" aria-labelledby="reminderTitle">
+          <span class="reminder-icon" aria-hidden="true">✓</span><div><h2 id="reminderTitle">Pickup reminder</h2><p id="pickupReminder">Your next collection information will appear here.</p></div>
+        </section>
+        <section class="resident-panel report-tracker-panel" aria-labelledby="reportTrackerTitle">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR REQUESTS</p><h2 id="reportTrackerTitle">Report status</h2></div></div>
+          <div id="reportStatusList" class="report-status-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="resident-bottom-nav" aria-label="Mobile resident navigation">
+    <a class="active" href="#dashboard"><span aria-hidden="true">⌂</span>Home</a>
+    <a href="#schedule"><span aria-hidden="true">7</span>Schedule</a>
+    <a href="#pickupHero"><span aria-hidden="true">●</span>Track</a>
+    <a href="#reportFormPanel"><span aria-hidden="true">!</span>Report</a>
+  </nav>
+  <script type="module" src="../../js/controllers/local-dashboard.js?v=sqlite-1"></script>
+</body>
+</html>

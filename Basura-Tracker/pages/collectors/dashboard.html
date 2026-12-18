@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collector Portal | Basura Tracker</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/local.css">
+  <link rel="stylesheet" href="../../css/holiday.css">
+  <link rel="stylesheet" href="../../css/holiday-dashboards.css">
+  <link rel="stylesheet" href="../../css/holiday-overrides.css">
+</head>
+<body class="dashboard-body local-dashboard holiday-dashboard collector-dashboard" data-role="collector">
+  <header class="role-header">
+    <a class="holiday-brand-lockup" href="/" aria-label="Basura Tracker home"><span class="brand-mark holiday-brand-mark"><span>BT</span><span class="santa-hat" aria-hidden="true"></span></span><span><strong>Basura Tracker</strong><small>Collector Portal</small></span></a>
+    <div class="role-account"><span class="barangay-badge"><span class="online-dot"></span>San Isidro</span><span class="role-account-name"><strong id="accountName">Collector</strong><small id="roleName">Waste Collector</small></span><button class="button button-outline" id="logout" type="button">Sign out</button></div>
+  </header>
+  <main class="role-main">
+    <div class="role-greeting collector-greeting"><div><p class="eyebrow">STAY SAFE THIS HOLIDAY SEASON</p><h1>Holiday route assistance</h1><p>Your assigned collection work and resident requests.</p></div><span class="garland-tag collector-tag"><span aria-hidden="true">✦</span> Collection team</span></div>
+    <div class="role-stat-ribbon" aria-label="Collector route summary"><article><span class="stat-icon schedule-symbol" aria-hidden="true">⌖</span><span><small>Assigned collections</small><strong id="statSchedules">0</strong></span></article><article><span class="stat-icon report-symbol" aria-hidden="true">!</span><span><small>Assigned reports</small><strong id="statReports">0</strong></span></article><article><span class="stat-icon team-symbol" aria-hidden="true">●</span><span><small>Duty status</small><strong>On duty</strong></span></article></div>
+    <div class="holiday-notice role-notice collector-notice"><span class="holiday-notice-icon" aria-hidden="true">✦</span><p><strong>Stay safe on every route</strong><span>Take care around busy collection points and leave a note for any incomplete pickup.</span></p></div>
+    <div id="alert" aria-live="polite"></div>
+    <div id="dashboardContent" class="local-content role-content"></div>
+  </main>
+  <script type="module" src="../../js/controllers/local-dashboard.js?v=sqlite-1"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "format": "basura-tracker-flat-file",
+  "version": 1,
+  "exportedAt": "2026-12-17T00:00:00.000Z",
+  "data": {
+    "reports": [],
+    "schedules": [
+      {
+        "id": "schedule-1",
+        "title": "Purok 1 collection",
+        "date": "2027-01-05",
+        "time": "08:00",
+        "category": "Biodegradable",
+        "purok": "Purok 1",
+        "status": "Not Started",
+        "assignedCollectorId": "collector-1"
+      }
+    ],
+    "history": [],
+    "nextId": 2
+  }
+}

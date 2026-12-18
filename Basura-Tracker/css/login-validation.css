@@ -1,0 +1,4 @@
+.holiday-login .field input[aria-invalid="true"] {
+  border-color: #B91C1C;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 10%);
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barangay Operations | Basura Tracker</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+  <link rel="stylesheet" href="../../css/local.css">
+  <link rel="stylesheet" href="../../css/holiday.css">
+  <link rel="stylesheet" href="../../css/holiday-dashboards.css">
+  <link rel="stylesheet" href="../../css/holiday-overrides.css">
+</head>
+<body class="dashboard-body local-dashboard holiday-dashboard official-dashboard" data-role="official">
+  <header class="role-header">
+    <a class="holiday-brand-lockup" href="/" aria-label="Basura Tracker home"><span class="brand-mark holiday-brand-mark"><span>BT</span><span class="santa-hat" aria-hidden="true"></span></span><span><strong>Basura Tracker</strong><small>Barangay Operations Hub</small></span></a>
+    <div class="role-account"><span class="barangay-badge"><span class="online-dot"></span>San Isidro</span><span class="role-account-name"><strong id="accountName">Official</strong><small id="roleName">Barangay Official</small></span><button class="button button-outline" id="logout" type="button">Sign out</button></div>
+  </header>
+  <main class="role-main">
+    <div class="role-greeting official-greeting"><div><p class="eyebrow">MALIGAYANG PASKO, SAN ISIDRO</p><h1>Barangay operations</h1><p>Plan collection days and keep resident requests moving.</p></div><span class="garland-tag"><span aria-hidden="true">✦</span> Holiday service period</span></div>
+    <div class="role-stat-ribbon" aria-label="Barangay operations summary"><article><span class="stat-icon schedule-symbol" aria-hidden="true">▦</span><span><small>Collection schedules</small><strong id="statSchedules">0</strong></span></article><article><span class="stat-icon report-symbol" aria-hidden="true">!</span><span><small>Resident reports</small><strong id="statReports">0</strong></span></article><article><span class="stat-icon team-symbol" aria-hidden="true">✓</span><span><small>Active workspace</small><strong>San Isidro</strong></span></article></div>
+    <div class="holiday-notice role-notice"><span class="holiday-notice-icon" aria-hidden="true">✦</span><p><strong>Holiday service reminder</strong><span>Review barangay collection schedules and communicate any approved service changes to residents.</span></p></div>
+    <div id="alert" aria-live="polite"></div>
+    <div id="dashboardContent" class="local-content role-content"></div>
+  </main>
+  <script type="module" src="../../js/controllers/local-dashboard.js?v=sqlite-1"></script>
+</body>
+</html>
